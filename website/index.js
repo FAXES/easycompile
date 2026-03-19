@@ -1,45 +1,45 @@
-// EasyCompile - created by FAXES & Pluto
-const config = require('./config.json'), express = require('express'), app = express(), fs = require("fs"), ms = require("ms"), multer = require('multer'), bytenode = require('bytenode');
-let multerStorage = multer.memoryStorage();
+var cfg = require('./config'), exp = require('express'), app = exp(), fs = require("fs"), multer = require('multer'), bytenode = require('bytenode');
 
-app.use(multer({
-    storage: multerStorage
-}).any());
-app.use(express.static('public'));
-app.use("/files", express.static("files"));
+function Log(m, o) {
+  o = o || {};
+  var p = '';
+  if (o.bold) p += '\x1b[1m';
+  if (o.color) p += `\x1b[${o.color}m`;
+  if (o.title) p += `[${o.title}]: \x1b[0m`;
+  console.log(`${p}${m}\x1b[0m`);
+};
+
+app.use(multer({ storage: multer.memoryStorage() }).any());
+app.use(exp.static('public'));
+app.use("/files", exp.static("files"));
 app.set('view engine', 'ejs');
 
 app.get('/', function (req, res) {
-    res.render('index');
+  res.render('index');
 });
-
 app.post('/sendform', function (req, res) {
-    const content = req.body.content;
-    const time = Date.now();
-    const fileName = req.body.name;
-    fs.writeFileSync(`./files/${time}.temp`, content);
-    bytenode.compileFile({
-        filename: `./files/${time}.temp`,
-        output: `./files/${fileName}${config.siteInformation.fileExtension.replaceAll(".", "")}`,
-    });
-    res.download(`./files/${fileName}${config.siteInformation.fileExtension.replaceAll(".", "")}`);
-    fs.writeFileSync(`./backups/${fileName}-${time}.js`, content);
-    setTimeout(() => {
-        fs.unlink(`./files/${fileName}${config.siteInformation.extension}`, function () {});
-    }, 60000);
+  var time = Date.now();
+  fs.writeFileSync(`./files/${time}.temp`, req.body.content);
+  bytenode.compileFile({
+    filename: `./files/${time}.temp`,
+    output: `./files/${req.body.name}${cfg.SiteInformation.Extension}`,
+  });
+  res.download(`./files/${req.body.name}${cfg.SiteInformation.Extension}`);
+  fs.writeFileSync(`./backups/${req.body.name}-${time}.js`, req.body.content);
+  setTimeout(function () {
+    fs.promises.unlink(`./files/${req.body.name}${cfg.SiteInformation.Extension}`)
+  }, 60000);
 });
-
 app.get("/viewfiles", function (req, res) {
-    const files = fs.readdirSync("./files").filter(file => file.endsWith(config.siteInformation.fileExtension.replaceAll(".", "")));
-    res.render('viewfiles', {
-        files
-    });
+  fs.promises.readdir("./files").then(function (files) {
+    res.render('viewfiles', { files });
+  })
 });
 
-app.listen(config.siteInformation.processPort, function () {
-    console.log(`EasyCompile Started - Created by FAXES & Pluto.`)
+app.listen(cfg.SiteInformation.ProcessPort, function () {
+  Log(`EasyCompile Started - Created by FAXES & Pluto.`, { color: 32, bold: true, title: "EasyCompile" });
 });
 
 app.use(function (req, res, next) {
-    if (res.status(404)) res.redirect('/')
+  if (res.status(404)) res.redirect('/')
 });
