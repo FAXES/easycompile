@@ -1,27 +1,22 @@
-<!-- EasyCompile - created by FAXES & Pluto -->
 <%- include('partials/header.ejs') %>
-<div id="wrapper">
-    <div id="main">
-        <div class="inner">
-            <h1 style="font-size: 44px; color: #ffffff;">EasyCompile</h1>
-            <form enctype="multipart/form-data" id="form01" method="post" action="/sendform" autocomplete="off"
-                data-gramm="false">
-                <div class="inner">
-                    <div class="field">
-                        <h1 style="float: left; color: #ffffff; margin-bottom: .5vw;">File Name:</h1>
-                        <input type="text" name="name" id="" maxlength="256" required="" placeholder="File name..."
-                            style="font-family: 'Asap', sans-serif; color: #ffffff;">
-                    </div>
-                    <div class="field">
-                        <h1 style="float: left; color: #ffffff; margin-bottom: .5vw;">JavaScript Code:</h1>
-                        <textarea name="content" id="" rows="10" placeholder="Place JavaScript code here..."></textarea>
-                    </div>
-                    <div class="actions">
-                        <button type="submit">Create File</button>
-                    </div>
-                </div>
-            </form>
+<div class="flex-1 flex flex-col items-center justify-center px-4 py-10 bg-[#0f0f14]">
+  <div class="w-full max-w-3xl bg-[#1a1a1f] rounded-xl p-8 shadow-lg">
+    <h1 class="text-4xl text-white font-bold mb-8">EasyCompile</h1>
+      <form enctype="multipart/form-data" id="form01" method="post" action="/sendform" autocomplete="off" data-gramm="false" class="space-y-6">
+        <div class="flex flex-col">
+          <label for="name" class="text-white text-lg mb-2 font-medium">File Name:</label>
+          <input type="text" name="name" id="name" maxlength="256" required placeholder="File name..." class="px-4 py-2 rounded-md bg-[#0f0f14] border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-green-500">
         </div>
-    </div>
+        <div class="flex flex-col">
+          <label for="content" class="text-white text-lg mb-2 font-medium">JavaScript Code:</label>
+          <textarea name="content" id="content" rows="10" placeholder="Place JavaScript code here..." class="px-4 py-2 rounded-md bg-[#0f0f14] border border-gray-700 text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+        </div>
+        <div>
+        <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-md transition-colors">
+          Create File
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
 <%- include('partials/footer.ejs') %>
