@@ -4,11 +4,9 @@ module.exports = {
   ],
   FileExtension: ".pjs",
   Projects: {
-    PLink: [
-      "./projects/PLink/src/",
-      "./projects/PLink/src/utils/",
-      "./projects/PLink/src/routes/",
-      "./projects/PLink/src/api/"
+    Example: [
+      "directory_1",
+      "directory_2"
     ]
   }
 }
